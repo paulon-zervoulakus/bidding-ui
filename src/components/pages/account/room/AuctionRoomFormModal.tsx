@@ -1,9 +1,9 @@
 
 import React, { useEffect, useState } from "react";
-import { AuctionRoomDTO, RoomProductDTO } from "../../../../dto/auctionRoom";
-import { ProductDTO, ProductListDTO } from "../../../../dto/product";
-import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "../../../../dto/common";
-import { inputClass } from "../helper";
+import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
+import { ProductDTO, ProductListDTO } from "@/dto/product";
+import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
+import { inputClass } from "@/helper/account";
 import { Field } from "../component";
 
 interface AuctionRoomFormModalProps {

@@ -21,10 +21,9 @@
     "noFallthroughCasesInSwitch": true,
 
     /* Module Resolution */
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@dto/*": ["./src/dto/*"],
-      "@hooks/*": ["./src/hooks/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"]

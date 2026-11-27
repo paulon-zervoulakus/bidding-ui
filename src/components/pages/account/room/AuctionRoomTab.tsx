@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { AuctionRoomDTO, RoomProductDTO } from "@dto/auctionRoom";
-import { ProductDTO, ProductListDTO } from "@dto/product";
+import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
+import { ProductDTO, ProductListDTO } from "@/dto/product";
 import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
-import { CreateAuctionRoom, GetManageAuctionRooms } from "@hooks/useAuctionRooms";
-import { GetAvailableProductsByUser, GetProductCategories } from "@hooks/useProducts";
+import { CreateAuctionRoom, GetManageAuctionRooms } from "@/hooks/useAuctionRooms";
+import { GetAvailableProductsByUser, GetProductCategories } from "@/hooks/useProducts";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
 import { setAuctionRooms } from "@/store/bidding/biddingSlice";

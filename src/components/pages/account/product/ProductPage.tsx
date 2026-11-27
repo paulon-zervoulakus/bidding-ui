@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ProductDTO, ProductListDTO, statusOptions } from "@/dto/product";
 import { ConditionEnum, CategoryDTO } from "@/dto/common";
 import { formatPrice } from "@/helper/auctionRoom";
-import { GetAvailableProductsByUser, CreateNewProduct, GetProductCategories, UpdateProduct, DeleteProduct } from "../../../../hooks/useProducts";
+import { GetAvailableProductsByUser, CreateNewProduct, GetProductCategories, UpdateProduct, DeleteProduct } from "@/hooks/useProducts";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
 import { setProducts, setCategories } from "@/store/product/productsSlice";

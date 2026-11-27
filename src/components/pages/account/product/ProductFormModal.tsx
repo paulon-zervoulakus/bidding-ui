@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { ProductDTO } from "../../../../dto/product";
 import { CategoryDTO, ConditionEnum } from "../../../../dto/common";
 import { Field } from "../component";
-import { inputClass, conditionOptions } from "../helper";
+import { inputClass, conditionOptions } from "@/helper/account";
 
 interface ProductFormModalProps {
 	open: boolean;
