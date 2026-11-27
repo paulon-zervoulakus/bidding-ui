@@ -9,9 +9,19 @@ export interface ProductDTO {
 	productCondition: ConditionEnum;
 	productCategory?: CategoryDTO[];
 	seller?: SellerDTO;
+	status?: StatusEnum;
 }
-export interface ProductListDTO
-{
+export interface ProductListDTO {
 	products?: ProductDTO[]
 }
+export enum StatusEnum {
+	Inactive = 0,
+	Active = 1,
+	Deleted = 2
+}
+export const statusOptions = [
+	{ value: StatusEnum.Active, label: "Active" },
+	{ value: StatusEnum.Inactive, label: "Inactive" },
+	{ value: StatusEnum.Deleted, label: "Deleted" }
+];
 

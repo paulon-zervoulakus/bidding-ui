@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { GetProfileDetails, UpdateProfileDefails } from "../../../hooks/account";
 import { BasicProfileDTO } from "../../../dto/account";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "../../../store/store";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "../../../store/store";
 import { setUser } from "../../../store/user/userSlice";
 
 const ProfileForm: React.FC = () => {
 	const dispatch = useDispatch<AppDispatch>();
 
-	const { profile } = useSelector((state: RootState) => state.user);
 	const [account, setAccount] = useState<BasicProfileDTO>({
 		id: 0,
 		userName: "",
