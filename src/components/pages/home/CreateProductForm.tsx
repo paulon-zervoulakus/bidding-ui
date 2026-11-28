@@ -41,7 +41,7 @@ const CreateProductForm: React.FC<CreateProductFormProps> = ({ onClose, onSucces
 		price: "",
 		quantity: "1",
 		sku: "",
-		condition: ConditionEnum.new,
+		productCondition: ConditionEnum.new,
 		productCategory: [],
 		isSerializable: false,
 		serialNumbers: "",
@@ -92,7 +92,7 @@ const CreateProductForm: React.FC<CreateProductFormProps> = ({ onClose, onSucces
 			price: form.price,
 			quantity: form.quantity,
 			sku: form.sku.trim(),
-			condition: form.condition,
+			productCondition: form.productCondition,
 			productCategory: [],
 		};
 
@@ -197,7 +197,7 @@ const CreateProductForm: React.FC<CreateProductFormProps> = ({ onClose, onSucces
 							<label className="block text-sm font-medium text-gray-700 mb-1">Condition</label>
 							<select
 								name="productCondition"
-								value={form.condition}
+								value={form.productCondition}
 								onChange={handleChange}
 								className={inputClass}
 							>

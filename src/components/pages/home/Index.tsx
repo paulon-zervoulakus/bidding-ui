@@ -5,10 +5,10 @@ import AuctionRooms from "./AuctionRooms";
 import CreateProductForm from "./CreateProductForm";
 import { UserContext } from "../../../context/userContextProvider";
 import { GetAvailableProducts } from "../../../hooks/useProducts";
-import { ProductListDTO } from "../../../dto/product";
+import { ProductDTO } from "../../../dto/product";
 
 const HomeIndex: React.FC = () => {
-	const [products, setProducts] = useState<ProductListDTO>();
+	const [products, setProducts] = useState<ProductDTO[]>();
 	const [fullName, setFullName] = useState("");
 	const context = useContext(UserContext);
 	const canCreate = context?.user?.role === 3 || context?.user?.role === 4;
@@ -22,7 +22,7 @@ const HomeIndex: React.FC = () => {
 		GetAvailableProducts(async (data) => {
 			setProducts(data);
 		}, (e) => console.log(e));
-	},[])
+	}, [])
 
 	const [isProductFormOpen, setIsProductFormOpen] = useState(false);
 	const [productsVersion, setProductsVersion] = useState(0);
@@ -59,7 +59,7 @@ const HomeIndex: React.FC = () => {
 							</div>
 							{/* key change remounts the list, which refetches after a product is created */}
 							<ProductList
-								products={products?.products}
+								products={products ?? []}
 								key={productsVersion} />
 						</section>
 
