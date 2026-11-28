@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useMemo, useState } from "react";
 import { AuctionRoomDTO, RoomProductDTO } from "../../../dto/auctionRoom";
-import { ProductDTO, ProductListDTO } from "../../../dto/product";
+import { ProductDTO } from "../../../dto/product";
 import { CreateAuctionRoom } from "../../../hooks/useAuctionRooms";
 import { GetAvailableProductsByUser } from "../../../hooks/useProducts";
 import { UserContext } from "../../../context/userContextProvider";
@@ -37,19 +37,19 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 		room
 			? { ...room, roomProducts: room.roomProducts ?? [] }
 			: {
-					id: 0,
-					groupName: "",
-					title: "",
-					description: "",
-					status: RoomStatusEnum.active,
-					visibility: RoomVisibilityEnum.private,
-					createdAt: "",
-					memberCount: 1,
-					productCount: 0,
-					roomProducts: [],
-			  }
+				id: 0,
+				groupName: "",
+				title: "",
+				description: "",
+				status: RoomStatusEnum.active,
+				visibility: RoomVisibilityEnum.private,
+				createdAt: "",
+				memberCount: 1,
+				productCount: 0,
+				roomProducts: [],
+			}
 	);
-	const [manageProducts, setManageProducts] = useState<ProductListDTO>({});
+	const [manageProducts, setManageProducts] = useState<ProductDTO[]>([]);
 	const [isPickerOpen, setIsPickerOpen] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -57,8 +57,8 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 	useEffect(() => {
 		GetAvailableProductsByUser(async (data) => {
 			setManageProducts(data);
-		},(e) => console.log(e))
-	},[]);
+		}, (e) => console.log(e))
+	}, []);
 
 	const pickableProducts = useMemo(() => {
 
@@ -72,10 +72,10 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 		const taken = new Set(
 			formData.roomProducts?.map((rp) => rp.productId).filter((productId): productId is number => productId !== undefined)
 		);
-		const man = manageProducts.products?.filter((p) => p.id !== undefined && !taken.has(p?.id));
+		const man = manageProducts.filter((p) => p.id !== undefined && !taken.has(p?.id));
 
 		return man;
-	}, [manageProducts.products, formData.roomProducts]);
+	}, [manageProducts, formData.roomProducts]);
 
 	if (!canCreate) {
 		return null;
@@ -93,7 +93,7 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 
 	// Rows already saved in the room may not be in the "available" list
 	const productTitle = (productId: number) =>
-		manageProducts.products?.find((p) => p.id === productId)?.title ?? `Product #${productId}`;
+		manageProducts.find((p) => p.id === productId)?.title ?? `Product #${productId}`;
 
 	const handleChange = (
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -161,7 +161,7 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 			return;
 		}
 		// Build the request explicitly so the products are part of it
-		const payload:AuctionRoomDTO = {
+		const payload: AuctionRoomDTO = {
 			id: formData.id,
 			groupName: formData.groupName,
 			title: formData.title,
@@ -414,7 +414,7 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 
 						{pickableProducts?.length === 0 ? (
 							<p className="text-sm text-gray-500 text-center py-6">
-								{manageProducts.products?.length === 0 ? "No available products." : "All available products are already added."}
+								{manageProducts.length === 0 ? "No available products." : "All available products are already added."}
 							</p>
 						) : (
 							<ul className="flex-1 overflow-y-auto divide-y divide-gray-100 rounded-lg border border-gray-200">
@@ -447,7 +447,7 @@ const CreateRoomForm: React.FC<CreateRoomFormProps> = ({ room, onClose, onSucces
 								type="button"
 								onClick={() => setIsPickerOpen(false)}
 								className="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 disabled:opacity-50 transition-colors"
-								>
+							>
 								Done
 							</button>
 						</div>

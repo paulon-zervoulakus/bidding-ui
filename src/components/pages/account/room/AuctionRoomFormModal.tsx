@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
-import { ProductDTO, ProductListDTO } from "@/dto/product";
+import { ProductDTO } from "@/dto/product";
 import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
 import { inputClass } from "@/helper/account";
 import { Field } from "../component";
@@ -12,7 +12,7 @@ interface AuctionRoomFormModalProps {
   roomForm: AuctionRoomDTO;
   setRoomForm: React.Dispatch<React.SetStateAction<AuctionRoomDTO>>;
   categoriesOptions: CategoryDTO[];
-  manageProducts: ProductListDTO;
+  manageProducts: ProductDTO[];
   pickableProducts: ProductDTO[];
   isLoading: boolean;
   onClose: () => void;
@@ -330,7 +330,7 @@ export const AuctionRoomFormModal: React.FC<AuctionRoomFormModalProps> = ({
 
             {pickableProducts.length === 0 ? (
               <p className="text-sm text-gray-500 text-center py-6">
-                {manageProducts.products?.length === 0 ? "No available products." : "All available products are already added."}
+                {manageProducts?.length === 0 ? "No available products." : "All available products are already added."}
               </p>
             ) : (
               <ul className="flex-1 overflow-y-auto divide-y divide-gray-100 rounded-lg border border-gray-200">

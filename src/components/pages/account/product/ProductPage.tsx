@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ProductDTO, ProductListDTO, statusOptions } from "@/dto/product";
+import { ProductDTO, statusOptions } from "@/dto/product";
 import { ConditionEnum, CategoryDTO } from "@/dto/common";
 import { formatPrice } from "@/helper/auctionRoom";
 import { GetAvailableProductsByUser, CreateNewProduct, GetProductCategories, UpdateProduct, DeleteProduct } from "@/hooks/useProducts";
@@ -22,8 +22,8 @@ export const ProductPage: React.FC = () => {
 	const [search, setSearch] = useState("");
 
 	const refreshProducts = () =>
-		GetAvailableProductsByUser((data: ProductListDTO) => {
-			dispatch(setProducts(data.products || []));
+		GetAvailableProductsByUser((data: ProductDTO[]) => {
+			dispatch(setProducts(data || []));
 		});
 
 	useEffect(() => {

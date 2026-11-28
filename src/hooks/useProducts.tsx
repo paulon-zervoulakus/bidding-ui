@@ -2,7 +2,7 @@ import { CategoryDTO } from "../dto/common";
 import { ProductDTO, ProductListDTO } from "../dto/product";
 
 export const GetAvailableProducts = async (
-	onGetAvailableProducts?: (data: ProductListDTO) => void,
+	onGetAvailableProducts?: (data: ProductDTO[]) => void,
 	onFailed?: (e: string) => void
 ) => {
 	try {
@@ -13,14 +13,14 @@ export const GetAvailableProducts = async (
 
 		if (!res.ok) return;
 
-		const data: ProductListDTO = await res.json();
+		const data: ProductDTO[] = await res.json();
 		onGetAvailableProducts?.(data);
 	} catch (e) {
 		onFailed?.(`Error :${e}`);
 	}
 };
 export const GetAvailableProductsByUser = async (
-	onGetAvailableProducts?: (data: ProductListDTO) => void,
+	onGetAvailableProducts?: (data: ProductDTO[]) => void,
 	onFailed?: (e: string) => void
 ) => {
 	try {
@@ -31,7 +31,7 @@ export const GetAvailableProductsByUser = async (
 
 		if (!res.ok) return;
 
-		const data: ProductListDTO = await res.json();
+		const data: ProductDTO[] = await res.json();
 		onGetAvailableProducts?.(data);
 	} catch (e) {
 		onFailed?.(`Error: ${e}`);

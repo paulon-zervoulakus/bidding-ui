@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
-import { ProductDTO, ProductListDTO } from "@/dto/product";
+import { ProductDTO } from "@/dto/product";
 import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
 import { CreateAuctionRoom, GetManageAuctionRooms } from "@/hooks/useAuctionRooms";
 import { GetAvailableProductsByUser, GetProductCategories } from "@/hooks/useProducts";
@@ -15,7 +15,7 @@ export const AuctionRoomTab: React.FC = () => {
     const { rooms } = useSelector((state: RootState) => state.bidding);
 
     const [categoriesOptions, setCategoriesOptions] = useState<CategoryDTO[]>([]);
-    const [manageProducts, setManageProducts] = useState<ProductListDTO>({});
+    const [manageProducts, setManageProducts] = useState<ProductDTO[]>([]);
     const [roomForm, setRoomForm] = useState<AuctionRoomDTO>(emptyRoomForm);
     const [editingRoom, setEditingRoom] = useState<AuctionRoomDTO | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -137,11 +137,11 @@ export const AuctionRoomTab: React.FC = () => {
         const taken = new Set(
             roomForm.roomProducts?.map((rp) => rp.productId).filter((productId): productId is number => productId !== undefined)
         );
-        return manageProducts.products?.filter((p) => p.id !== undefined && !taken.has(p?.id)) ?? [];
-    }, [manageProducts.products, roomForm.roomProducts]);
+        return manageProducts?.filter((p) => p.id !== undefined && !taken.has(p?.id)) ?? [];
+    }, [manageProducts, roomForm.roomProducts]);
 
     const productTitle = (productId: number) =>
-        manageProducts.products?.find((p) => p.id === productId)?.title ?? `Product #${productId}`;
+        manageProducts?.find((p) => p.id === productId)?.title ?? `Product #${productId}`;
 
     const addRoomProduct = (p: ProductDTO) => {
         const now = new Date();
