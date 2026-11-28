@@ -8,6 +8,7 @@ import Register from "./components/pages/registration/Register";
 import About from "./components/pages/aboutus";
 import AccountIndex from "./components/pages/account";
 import AuctionRoomPage from "./components/pages/rooms/AuctionRoomPage";
+import TopUpReturnPage from "./components/pages/wallet/TopUpReturnPage";
 
 export default function App() {
 	const NotFound = () => <h1>Page Not Found</h1>;
@@ -29,6 +30,7 @@ export default function App() {
 							<Route path="/" element={<HomeIndex />} />
 							<Route path="/account" element={<AccountIndex />} />
 							<Route path="/room/:roomId" element={<AuctionRoomPage />} />
+							<Route path="/wallet/topup/return" element={<TopUpReturnPage />} />
 							{/* Add protected routes here */}
 						</Route>
 

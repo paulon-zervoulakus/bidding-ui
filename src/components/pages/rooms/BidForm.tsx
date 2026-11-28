@@ -1,13 +1,19 @@
 import { useEffect, useState } from "react";
 import { RoomProductDTO } from "../../../dto/auctionRoom";
 import { formatPrice, Phase, round2 } from "../../../helper/auctionRoom";
+import { WalletResponseDTO } from "../../../dto/wallet";
+import { ReservationFeeEstimate } from "../wallet/ReservationFeeEstimate";
 
 export const BidForm: React.FC<{
   product: RoomProductDTO;
   phase: Phase;
   canBid: boolean;
   onBid: (amount: number) => Promise<void>;
-}> = ({ product, phase, canBid, onBid }) => {
+  // Optional: for reservation fee estimate
+  reservationFee?: number;
+  wallet?: WalletResponseDTO | null | undefined;
+  onTopUp?: () => void;
+}> = ({ product, phase, canBid, onBid, reservationFee, wallet, onTopUp }) => {
   const increment = product.minimumBidIncrement;
   const minNext = round2(product.lastBidPrice + increment);
 
@@ -92,6 +98,14 @@ export const BidForm: React.FC<{
         <p className="text-xs text-gray-500 mt-2">Connecting to the room…</p>
       )}
       {error && <p className="text-sm text-red-600 mt-2">{error}</p>}
+
+      {reservationFee && reservationFee > 0 && (
+        <ReservationFeeEstimate
+          feeCashPoints={reservationFee}
+          wallet={wallet}
+          onTopUp={onTopUp ?? (() => {})}
+        />
+      )}
     </form>
   );
 };

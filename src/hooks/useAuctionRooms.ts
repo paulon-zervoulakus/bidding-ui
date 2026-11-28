@@ -1,6 +1,5 @@
 import {
 	AuctionRoomDTO,
-	AuctionRoomListDTO,
 } from "../dto/auctionRoom";
 import { ProductDTO } from "../dto/product";
 
@@ -12,17 +11,17 @@ import { ProductDTO } from "../dto/product";
 export const GetManageAuctionRooms = async (
 	onGetAuctionRooms?: (data: AuctionRoomDTO[]) => void
 ): Promise<AuctionRoomDTO[]> => {
-		const res = await fetch(`${__API_URL__}/api/AuctionRooms/get-manage-rooms`, {
-			method: "GET",
-			credentials: "include",
-		});
+	const res = await fetch(`${__API_URL__}/api/AuctionRooms/get-manage-rooms`, {
+		method: "GET",
+		credentials: "include",
+	});
 
-		if (!res.ok) return [];
+	if (!res.ok) return [];
 
-		const data: AuctionRoomListDTO = await res.json();
+	const data: AuctionRoomDTO[] = await res.json();
 
-		onGetAuctionRooms?.(data.rooms);
-		return data.rooms ?? [];
+	onGetAuctionRooms?.(data);
+	return data ?? [];
 };
 
 // export const GetPublicAuctionRooms = async (
@@ -46,32 +45,31 @@ export const GetAuctionRoomById = async (
 	onGetAuctionRoomById?: (data: AuctionRoomDTO) => void
 ): Promise<AuctionRoomDTO | null> => {
 	const res = await fetch(`${__API_URL__}/api/AuctionRooms/get-room/${roomId}`, {
-			method: "GET",
-			credentials: "include",
-		});
+		method: "GET",
+		credentials: "include",
+	});
 
-		if (!res.ok) return null;
+	if (!res.ok) return null;
 
-		const data: AuctionRoomDTO = await res.json();
+	const data: AuctionRoomDTO = await res.json();
 
-		onGetAuctionRoomById?.(data);
-		return data ?? null;
+	onGetAuctionRoomById?.(data);
+	return data ?? null;
 }
 
 export const GetAuctionRooms = async (
 	onGetAuctonRooms?: (data: AuctionRoomDTO[]) => void
 ): Promise<AuctionRoomDTO[]> => {
-		const res = await fetch(`${__API_URL__}/api/AuctionRooms/get-rooms`, {
-			method: "GET",
-			credentials: "include",
-		});
+	const res = await fetch(`${__API_URL__}/api/AuctionRooms/get-rooms`, {
+		method: "GET",
+		credentials: "include",
+	});
+	if (!res.ok) return [];
 
-		if (!res.ok) return [];
+	const data: AuctionRoomDTO[] = await res.json();
 
-		const data: AuctionRoomListDTO = await res.json();
-
-		onGetAuctonRooms?.(data.rooms);
-		return data.rooms ?? [];
+	onGetAuctonRooms?.(data);
+	return data ?? [];
 
 };
 
@@ -99,7 +97,7 @@ export const CreateAuctionRoom = async (
 };
 
 export const SubscribeAuctionRoom = async (
-	dto: {roomId: number}
+	dto: { roomId: number }
 ) => {
 	try {
 		const res = await fetch(`${__API_URL__}/api/AuctionRooms/subscribe`, {
@@ -110,16 +108,16 @@ export const SubscribeAuctionRoom = async (
 			credentials: "include",
 			body: JSON.stringify(dto),
 		});
-		if(!res.ok) {
+		if (!res.ok) {
 			const data = await res.json();
 			console.log(data);
 		}
-	} catch(e) {
+	} catch (e) {
 		console.log(`Error on Subscribe: ${e}`);
 	}
 };
 export const UnsubscribeAuctionRoom = async (
-	dto: {roomId: number}
+	dto: { roomId: number }
 ) => {
 	try {
 		const res = await fetch(`${__API_URL__}/api/AuctionRooms/unsubscribe`, {
@@ -130,11 +128,11 @@ export const UnsubscribeAuctionRoom = async (
 			credentials: "include",
 			body: JSON.stringify(dto),
 		});
-		if(!res.ok) {
+		if (!res.ok) {
 			const data = await res.json();
 			console.log(data);
 		}
-	} catch(e) {
+	} catch (e) {
 		console.log(`Error on Un-subscribe: ${e}`);
 	}
 };

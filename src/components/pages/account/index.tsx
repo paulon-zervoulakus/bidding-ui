@@ -1,69 +1,86 @@
 import { useState } from "react";
 import ProfileForm from "./profile";
-import { ProductPage } from "../products/ProductPage";
-import { AuctionRoomTab } from "./AuctionRoomTab";
+import { ProductPage } from "./product/ProductPage";
+import { AuctionRoomTab } from "./room/AuctionRoomTab";
+import WalletPage from "../wallet/WalletPage";
+import { useSearchParams } from "react-router-dom";
 
 const AccountIndex: React.FC = () => {
-    const [activeTab, setActiveTab] = useState("mybio");
+	const [searchParams] = useSearchParams();
+	const initialTab = searchParams.get("tab") as "mybio" | "products" | "auction" | "wallet" | null;
+	const [activeTab, setActiveTab] = useState(initialTab ?? "mybio");
 
-    return (
-        <main className="flex justify-center">
+	return (
+		<main className="flex justify-center">
 			<div className="w-full mt-5">
 				<h1 className="text-3xl">Account Settings</h1>
 				<div className="mt-5">
 					<div className="flex flex-col sm:flex-row">
-						 {/* Left side (Accordion) */}
+						{/* Left side (Accordion) */}
 						<div className="w-full sm:w-60 sm:max-w-60 sm:min-w-60 bg-gray-100 p-4">
 							<div className="space-y-2">
-								 {/* Accordion Item 1 */}
+								{/* Accordion Item 1 */}
 								<div className={`
 										${activeTab === 'mybio' ?
-											'border-s-4 border-blue-400 bg-blue-200' :
-											'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
-										}
+										'border-s-4 border-blue-400 bg-blue-200' :
+										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+									}
 									`}
-									onClick={() => {setActiveTab('mybio')}}>
+									onClick={() => { setActiveTab('mybio') }}>
 									<button className="w-full text-left p-4 font-bold ">My Bio</button>
 								</div>
-								 {/* Accordion Item 2 */}
+								{/* Accordion Item 2 */}
 								<div className={`
 										${activeTab === 'products' ?
-											'border-s-4 border-blue-400 bg-blue-200' :
-											'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
-										}
+										'border-s-4 border-blue-400 bg-blue-200' :
+										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+									}
 									`}
-									onClick={() => {setActiveTab('products')}}>
+									onClick={() => { setActiveTab('products') }}>
 									<button className="w-full text-left p-4 font-bold ">Products</button>
 								</div>
-								 {/* Accordion Item 3 */}
+								{/* Accordion Item 3 */}
 								<div className={`
 										${activeTab === 'auction' ?
-											'border-s-4 border-blue-400 bg-blue-200' :
-											'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
-										}
+										'border-s-4 border-blue-400 bg-blue-200' :
+										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+									}
 									`}
-									onClick={() => {setActiveTab('auction')}}>
+									onClick={() => { setActiveTab('auction') }}>
 									<button className="w-full text-left p-4 font-bold ">Auction</button>
+								</div>
+								{/* Accordion Item 4 */}
+								<div className={`
+										${activeTab === 'wallet' ?
+										'border-s-4 border-blue-400 bg-blue-200' :
+										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+									}
+									`}
+									onClick={() => { setActiveTab('wallet') }}>
+									<button className="w-full text-left p-4 font-bold ">Wallet</button>
 								</div>
 							</div>
 						</div>
 
-						 {/* Right side (Details) */}
-						<div className="w-full sm:w-3/4 bg-white p-6">
-							<div id="profile" className={`${activeTab === 'mybio' ? 'active':'hidden'}`}>
-								<ProfileForm/>
+						{/* Right side (Details) */}
+						<div className="w-full sm:w-100 bg-white p-6">
+							<div id="profile" className={`${activeTab === 'mybio' ? 'active' : 'hidden'}`}>
+								<ProfileForm />
 							</div>
-							<div id="products" className={`${activeTab === 'products' ? 'active':'hidden'}`}>
+							<div id="products" className={`${activeTab === 'products' ? 'active' : 'hidden'}`}>
 								<ProductPage />
 							</div>
-							<div id="auction" className={`${activeTab === 'auction' ? 'active':'hidden'}`}>
+							<div id="auction" className={`${activeTab === 'auction' ? 'active' : 'hidden'}`}>
 								<AuctionRoomTab />
+							</div>
+							<div id="wallet" className={`${activeTab === 'wallet' ? 'active' : 'hidden'}`}>
+								<WalletPage />
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</main>
-    )
+	)
 }
 export default AccountIndex;

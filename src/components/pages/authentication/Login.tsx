@@ -24,9 +24,11 @@ const LoginForm: React.FC = () => {
 
 		try {
 			await login(email, password, context.setUser, () => {
-				 navigate("/");
+				console.log("Login successful, navigating to home page.");
+				navigate("/");
 			});
 		} catch (err: unknown) {
+
 			if (err instanceof Error) {
 				const message = err.message;
 				if (message.includes("401")) {
