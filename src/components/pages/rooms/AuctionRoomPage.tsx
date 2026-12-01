@@ -15,7 +15,7 @@ import {
   StartConnection,
 } from "../../../hooks/useSignalRServiceRoom";
 import { UserContext } from "../../../context/userContextProvider";
-import { RoomHeaderCard } from "./RoomHeaderCard";
+import RoomHeaderCard from "./RoomHeaderCard";
 import { ChatMessage} from "../../../helper/auctionRoom";
 
 import { ProductSelector } from "./ProductSelector";

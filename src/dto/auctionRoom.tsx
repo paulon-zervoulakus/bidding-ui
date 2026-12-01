@@ -1,5 +1,6 @@
 import { RoomStatusEnum, RoomVisibilityEnum } from "./common";
 import { ProductDTO } from "./product";
+import { PointType } from "./wallet";
 
 export interface AuctionRoomDTO
 {
@@ -16,6 +17,8 @@ export interface AuctionRoomDTO
     members?: RoomMemberDTO[];
     productCount?: number;
     roomProducts?: RoomProductDTO[];
+    bondPointType?: PointType | null;
+    bondAmount?: number | null;
 }
 export interface RoomMemberDTO
 {

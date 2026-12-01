@@ -4,13 +4,14 @@ import { WithdrawalResponseDTO } from "@/dto/wallet";
 
 interface WithdrawalModalProps {
   open: boolean;
-  onClose: () => void;
   availableCash: number;
+  onClose: () => void;
+  onRefresh: (success: boolean) => void;
 }
 
 const CHANNELS = ["GCASH", "MAYA", "BANK"]; // TODO: fetch from API when available
 
-export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({ open, onClose, availableCash }) => {
+export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({ open, availableCash, onClose, onRefresh }) => {
   const [step, setStep] = useState(1);
   const [channel, setChannel] = useState(CHANNELS[0]);
   const [accountHolder, setAccountHolder] = useState("");
@@ -55,6 +56,7 @@ export const WithdrawalModal: React.FC<WithdrawalModalProps> = ({ open, onClose,
       if (res) {
         setResult(res);
         setStep(3);
+        onRefresh(true);
       } else {
         setError("Withdrawal failed. Please try again.");
       }

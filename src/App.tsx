@@ -8,7 +8,7 @@ import Register from "./components/pages/registration/Register";
 import About from "./components/pages/aboutus";
 import AccountIndex from "./components/pages/account";
 import AuctionRoomPage from "./components/pages/rooms/AuctionRoomPage";
-import TopUpReturnPage from "./components/pages/wallet/TopUpReturnPage";
+import TopUpReturnPage from "./components/pages/account/wallet/TopUpReturnPage";
 
 export default function App() {
 	const NotFound = () => <h1>Page Not Found</h1>;

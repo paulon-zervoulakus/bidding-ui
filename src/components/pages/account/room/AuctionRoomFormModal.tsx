@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
 import { ProductDTO } from "@/dto/product";
 import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
+import { PointType } from "@/dto/wallet";
 import { inputClass } from "@/helper/account";
 import { Field } from "../component";
 
@@ -79,6 +80,18 @@ export const AuctionRoomFormModal: React.FC<AuctionRoomFormModalProps> = ({
       setError(validationError);
       return;
     }
+
+    // Bond validation
+    if (roomForm.bondPointType && (!roomForm.bondAmount || roomForm.bondAmount <= 0)) {
+      setError("Bond amount is required when bond type is Cash or Merit.");
+      return;
+    }
+
+    // Clear bond amount if type is None
+    if (!roomForm.bondPointType) {
+      setRoomForm((prev) => ({ ...prev, bondAmount: null }));
+    }
+
     await onSubmit(e);
   };
 
@@ -117,31 +130,33 @@ export const AuctionRoomFormModal: React.FC<AuctionRoomFormModalProps> = ({
 
         <form onSubmit={handleSubmitWrapper} className="flex min-h-0 flex-1 flex-col">
           <div className="space-y-4 overflow-y-auto px-6 py-5">
-            <Field label="Group Name (URL slug)" htmlFor="groupName" required>
-              <input
-                type="text"
-                id="groupName"
-                name="groupName"
-                value={roomForm.groupName}
-                onChange={handleInputChange}
-                placeholder="e.g. luxury-watches-2024"
-                className={inputClass}
-                required
-              />
-            </Field>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Group Name (URL slug)" htmlFor="groupName" required>
+                <input
+                  type="text"
+                  id="groupName"
+                  name="groupName"
+                  value={roomForm.groupName}
+                  onChange={handleInputChange}
+                  placeholder="e.g. luxury-watches-2024"
+                  className={inputClass}
+                  required
+                />
+              </Field>
 
-            <Field label="Title" htmlFor="title" required>
-              <input
-                type="text"
-                id="title"
-                name="title"
-                value={roomForm.title}
-                onChange={handleInputChange}
-                placeholder="e.g. Vintage Rolex Collection"
-                className={inputClass}
-                required
-              />
-            </Field>
+              <Field label="Title" htmlFor="title" required>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  value={roomForm.title}
+                  onChange={handleInputChange}
+                  placeholder="e.g. Vintage Rolex Collection"
+                  className={inputClass}
+                  required
+                />
+              </Field>
+            </div>
 
             <Field label="Description" htmlFor="description">
               <textarea
@@ -189,6 +204,46 @@ export const AuctionRoomFormModal: React.FC<AuctionRoomFormModalProps> = ({
               </Field>
             </div>
 
+            {/* Bond section */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Bond Type" htmlFor="bondPointType">
+                <select
+                  id="bondPointType"
+                  name="bondPointType"
+                  value={roomForm.bondPointType ?? 0}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    setRoomForm((prev) => ({ ...prev, bondPointType: val === 0 ? null : val }));
+                  }}
+                  className={inputClass}
+                >
+                  <option value={0}>None (No Bond)</option>
+                  <option value={PointType.Cash}>Cash Points</option>
+                  <option value={PointType.Merit}>Merit Points</option>
+                </select>
+              </Field>
+
+              <Field label="Bond Amount" htmlFor="bondAmount">
+                <input
+                  type="number"
+                  id="bondAmount"
+                  name="bondAmount"
+                  step="0.01"
+                  min="0.01"
+                  value={roomForm.bondPointType ? (roomForm.bondAmount ?? "") : ""}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setRoomForm((prev) => ({ ...prev, bondAmount: val === "" ? null : Number(val) }));
+                  }}
+                  disabled={!roomForm.bondPointType}
+                  className={`${inputClass} ${!roomForm.bondPointType ? "bg-gray-100" : ""}`}
+                  placeholder="Enter amount"
+                />
+                <p className="mt-1 text-xs text-gray-500">
+                  Participants must pay this bond to join. Refunded on exit.
+                </p>
+              </Field>
+            </div>
             {/* Room products */}
             <Field label="" htmlFor="roomProducts">
               <div>
@@ -311,65 +366,67 @@ export const AuctionRoomFormModal: React.FC<AuctionRoomFormModalProps> = ({
             </button>
           </div>
         </form>
-      </div>
+      </div >
 
       {/* Product picker dialog */}
-      {isPickerOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 sm:p-6">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm sm:max-w-md p-6 max-h-[80vh] flex flex-col">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold text-gray-900">Add Products</h3>
-              <button
-                type="button"
-                onClick={() => setIsPickerOpen(false)}
-                className="text-gray-400 hover:text-gray-600"
-              >
-                ✕
-              </button>
-            </div>
+      {
+        isPickerOpen && (
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 sm:p-6">
+            <div className="bg-white rounded-xl shadow-xl w-full max-w-sm sm:max-w-md p-6 max-h-[80vh] flex flex-col">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-bold text-gray-900">Add Products</h3>
+                <button
+                  type="button"
+                  onClick={() => setIsPickerOpen(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  ✕
+                </button>
+              </div>
 
-            {pickableProducts.length === 0 ? (
-              <p className="text-sm text-gray-500 text-center py-6">
-                {manageProducts?.length === 0 ? "No available products." : "All available products are already added."}
-              </p>
-            ) : (
-              <ul className="flex-1 overflow-y-auto divide-y divide-gray-100 rounded-lg border border-gray-200">
-                {pickableProducts.map((p) => (
-                  <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 min-w-0">
-                    <div className="min-w-0">
-                      <p className="text-sm text-gray-900 truncate">{p.title}</p>
-                      <p className="text-xs text-gray-500">${p.price}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => addRoomProduct(p)}
-                      className="shrink-0 px-3 py-1 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
-                    >
-                      Add
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="flex gap-3 pt-4">
-              <button
-                type="button"
-                onClick={() => window.open("/products/create", "_blank", "noopener,noreferrer")}
-                className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
-              >
-                + Create New Product
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPickerOpen(false)}
-                className="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 disabled:opacity-50 transition-colors"
-              >
-                Done
-              </button>
+              {pickableProducts.length === 0 ? (
+                <p className="text-sm text-gray-500 text-center py-6">
+                  {manageProducts?.length === 0 ? "No available products." : "All available products are already added."}
+                </p>
+              ) : (
+                <ul className="flex-1 overflow-y-auto divide-y divide-gray-100 rounded-lg border border-gray-200">
+                  {pickableProducts.map((p) => (
+                    <li key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 min-w-0">
+                      <div className="min-w-0">
+                        <p className="text-sm text-gray-900 truncate">{p.title}</p>
+                        <p className="text-xs text-gray-500">${p.price}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => addRoomProduct(p)}
+                        className="shrink-0 px-3 py-1 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+                      >
+                        Add
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <div className="flex gap-3 pt-4">
+                <button
+                  type="button"
+                  onClick={() => window.open("/products/create", "_blank", "noopener,noreferrer")}
+                  className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+                >
+                  + Create New Product
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsPickerOpen(false)}
+                  className="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 disabled:opacity-50 transition-colors"
+                >
+                  Done
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
   );
 };

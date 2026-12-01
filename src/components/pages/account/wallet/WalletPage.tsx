@@ -185,7 +185,11 @@ const WalletPage: React.FC = () => {
       </div>
 
       <TopUpModal open={topUpOpen} onClose={() => setTopUpOpen(false)} />
-      <WithdrawalModal open={withdrawOpen} onClose={() => setWithdrawOpen(false)} availableCash={wallet.cashPoints} />
+      <WithdrawalModal open={withdrawOpen} onClose={() => setWithdrawOpen(false)} availableCash={wallet.cashPoints} onRefresh={(success) => {
+        if (success) {
+          refetchTopUps();
+        }
+      }} />
     </div>
   );
 };

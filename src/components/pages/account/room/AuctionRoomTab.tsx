@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AuctionRoomDTO, RoomProductDTO } from "@/dto/auctionRoom";
 import { ProductDTO } from "@/dto/product";
 import { RoomStatusEnum, RoomVisibilityEnum, CategoryDTO } from "@/dto/common";
+import { PointType } from "@/dto/wallet";
 import { CreateAuctionRoom, GetManageAuctionRooms } from "@/hooks/useAuctionRooms";
 import { GetAvailableProductsByUser, GetProductCategories } from "@/hooks/useProducts";
 import { useDispatch, useSelector } from "react-redux";
@@ -82,6 +83,8 @@ export const AuctionRoomTab: React.FC = () => {
                 description: roomForm.description,
                 status: roomForm.status,
                 visibility: roomForm.visibility,
+                bondPointType: roomForm.bondPointType,
+                bondAmount: roomForm.bondAmount,
                 roomProducts: roomForm.roomProducts?.map((rp) => ({
                     productId: rp.productDetails?.id ?? 0,
                     startingBidPrice: rp.startingBidPrice,
@@ -142,6 +145,18 @@ export const AuctionRoomTab: React.FC = () => {
 
     const productTitle = (productId: number) =>
         manageProducts?.find((p) => p.id === productId)?.title ?? `Product #${productId}`;
+
+    const renderBond = (room: AuctionRoomDTO) => {
+        if (!room.bondPointType) return <span className="text-gray-400 text-xs">None</span>;
+        const isCash = room.bondPointType === PointType.Cash;
+        const amount = room.bondAmount ?? 0;
+        const formatted = amount.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (
+            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-indigo-50 text-indigo-700 ring-1 ring-indigo-600/20">
+                {isCash ? "₱" : "M"}{formatted}
+            </span>
+        );
+    };
 
     const addRoomProduct = (p: ProductDTO) => {
         const now = new Date();
@@ -274,6 +289,7 @@ export const AuctionRoomTab: React.FC = () => {
                                     <th className="px-4 py-3">Room</th>
                                     <th className="px-4 py-3">Status</th>
                                     <th className="px-4 py-3">Visibility</th>
+                                    <th className="px-4 py-3">Bond</th>
                                     <th className="px-4 py-3">Products</th>
                                     <th className="px-4 py-3">Members</th>
                                     <th className="px-4 py-3">Created</th>
@@ -307,6 +323,9 @@ export const AuctionRoomTab: React.FC = () => {
                                             >
                                                 {visibilityLabels[room.visibility]}
                                             </span>
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            {renderBond(room)}
                                         </td>
                                         <td className="px-4 py-3 text-gray-600">{room.roomProducts?.length ?? 0}</td>
                                         <td className="px-4 py-3 text-gray-600">{room.memberCount ?? 0}</td>
