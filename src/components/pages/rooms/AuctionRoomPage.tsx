@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { AuctionBidDTO, AuctionRoomDTO, OutgoingAuctionBidDTO, RoomIndexDTO, RoomMember  } from "../../../dto/auctionRoom";
+import { AuctionBidDTO, AuctionRoomDTO, OutgoingAuctionBidDTO, RoomIndexDTO, RoomMember } from "../../../dto/auctionRoom";
 import { GetAuctionRoomById } from "../../../hooks/useAuctionRooms";
 import {
   RegisterReceiveAuctionBid,
@@ -16,7 +16,7 @@ import {
 } from "../../../hooks/useSignalRServiceRoom";
 import { UserContext } from "../../../context/userContextProvider";
 import RoomHeaderCard from "./RoomHeaderCard";
-import { ChatMessage} from "../../../helper/auctionRoom";
+import { ChatMessage } from "../../../helper/auctionRoom";
 
 import { ProductSelector } from "./ProductSelector";
 import { ActiveProductPanel } from "./ActiveProductPanel";
@@ -62,7 +62,7 @@ const AuctionRoomPage: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     // let joined: { id: number; groupName: string } | null = null;
-    let roomIndex: RoomIndexDTO | null = {roomId: 0, groupName: ""};
+    let roomIndex: RoomIndexDTO | null = { roomId: 0, groupName: "" };
 
 
     const loadRoom = async () => {
@@ -100,19 +100,19 @@ const AuctionRoomPage: React.FC = () => {
           setRoom((prev) =>
             prev
               ? {
-                  ...prev,
-                  roomProducts: prev.roomProducts?.map((rp) => {
-                    const hit = dto.roomProductId === rp.productId;
-                    if (!hit) return rp;
-                    return {
-                      ...rp,
-                      lastBidPrice: dto.amount,
-                      ...(dto.extended && dto.endBidTime
-                        ? { endBidTime: dto.endBidTime, endBidTimeExtended: true }
-                        : {}),
-                    };
-                  }),
-                }
+                ...prev,
+                roomProducts: prev.roomProducts?.map((rp) => {
+                  const hit = dto.roomProductId === rp.productId;
+                  if (!hit) return rp;
+                  return {
+                    ...rp,
+                    lastBidPrice: dto.amount,
+                    ...(dto.extended && dto.endBidTime
+                      ? { endBidTime: dto.endBidTime, endBidTimeExtended: true }
+                      : {}),
+                  };
+                }),
+              }
               : prev
           );
         });
@@ -122,18 +122,18 @@ const AuctionRoomPage: React.FC = () => {
 
           if (!cancelled)
             setChat((prev) =>
-              [...prev, {user, message}]);
+              [...prev, { user, message }]);
         });
         // Join even when there are no products yet, so chat and presence still work
         roomIndex = {
           roomId: room.id,
           groupName: room.groupName
-        }as RoomIndexDTO;
+        } as RoomIndexDTO;
 
         await InvokeJoinAuctionRoom(roomIndex);
 
         if (cancelled) {
-          await InvokeLeaveAuctionRoom(roomIndex).catch(() => {});
+          await InvokeLeaveAuctionRoom(roomIndex).catch(() => { });
           return;
         }
 
@@ -152,7 +152,7 @@ const AuctionRoomPage: React.FC = () => {
       started.current = true;
 
       cancelled = true;
-      if (roomIndex) InvokeLeaveAuctionRoom(roomIndex).catch(() => {});
+      if (roomIndex) InvokeLeaveAuctionRoom(roomIndex).catch(() => { });
       StopConnection();
     };
   }, [roomId]);
@@ -165,8 +165,9 @@ const AuctionRoomPage: React.FC = () => {
     if (!room || activeProductId === null) return;
 
     const _out: OutgoingAuctionBidDTO = {
-      amount:amount,
-      roomProductId: activeProductId
+      auctionRoomId: room.id,
+      roomProductId: activeProductId,
+      amount: amount
     };
     await InvokeSendProductBid(_out);
   };
@@ -175,6 +176,10 @@ const AuctionRoomPage: React.FC = () => {
     if (!room) return;
     await InvokeSendRoomMessage(room.id, room.groupName, text);
   };
+
+  const handleAddBond = () => {
+    navigate(`/rooms/${roomId}/bond`);
+  }
 
   if (loading) {
     return (
@@ -203,7 +208,7 @@ const AuctionRoomPage: React.FC = () => {
   return (
     <main className="min-h-screen bg-slate-50 py-4 sm:py-8">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
-        <RoomHeaderCard room={room} onlineCount={members.length} onLeave={handleLeaveRoom} />
+        <RoomHeaderCard room={room} onlineCount={members.length} onLeave={handleLeaveRoom} onAddBond={handleAddBond} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Auction area */}

@@ -5,9 +5,10 @@ interface Props {
   room: AuctionRoomDTO;
   onlineCount: number;
   onLeave: () => void;
+  onAddBond?: () => void;
 }
 
-function RoomHeaderCard({ room, onlineCount, onLeave }: Props) {
+function RoomHeaderCard({ room, onlineCount, onLeave, onAddBond }: Props) {
   let bondLabel = "None";
   if (room.bondPointType) {
     const prefix = room.bondPointType === PointType.Cash ? "PHP " : "M ";
@@ -30,13 +31,24 @@ function RoomHeaderCard({ room, onlineCount, onLeave }: Props) {
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={onLeave}
-          className="shrink-0 w-full sm:w-auto px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-        >
-          Leave room
-        </button>
+        <div className="flex flex-col sm:flex-row gap-2">
+          <button
+            type="button"
+            onClick={onLeave}
+            className="shrink-0 w-full sm:w-auto px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Leave room
+          </button>
+          {onAddBond && room.bondPointType !== null && (
+            <button
+              type="button"
+              onClick={onAddBond}
+              className="shrink-0 w-full sm:w-auto px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Deposit bond
+            </button>
+          )}
+        </div>
       </div>
 
       <dl className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-sm">
