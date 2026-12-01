@@ -1,5 +1,5 @@
 import { CategoryDTO } from "../dto/common";
-import { ProductDTO, ProductListDTO } from "../dto/product";
+import { ProductDTO } from "../dto/product";
 
 export const GetAvailableProducts = async (
 	onGetAvailableProducts?: (data: ProductDTO[]) => void,
