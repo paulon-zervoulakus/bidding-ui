@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { RoomProductDTO } from "../../../dto/auctionRoom";
 import { formatPrice, Phase, round2 } from "../../../helper/auctionRoom";
 import { WalletResponseDTO } from "../../../dto/wallet";
-import { ReservationFeeEstimate } from "../wallet/ReservationFeeEstimate";
+import { ReservationFeeEstimate } from "../account/wallet/ReservationFeeEstimate";
 
 export const BidForm: React.FC<{
   product: RoomProductDTO;
@@ -103,7 +103,7 @@ export const BidForm: React.FC<{
         <ReservationFeeEstimate
           feeCashPoints={reservationFee}
           wallet={wallet}
-          onTopUp={onTopUp ?? (() => {})}
+          onTopUp={onTopUp ?? (() => { })}
         />
       )}
     </form>

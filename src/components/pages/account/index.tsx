@@ -2,7 +2,7 @@ import { useState } from "react";
 import ProfileForm from "./profile";
 import { ProductPage } from "./product/ProductPage";
 import { AuctionRoomTab } from "./room/AuctionRoomTab";
-import WalletPage from "../wallet/WalletPage";
+import WalletPage from "./wallet/WalletPage";
 import { useSearchParams } from "react-router-dom";
 
 const AccountIndex: React.FC = () => {
