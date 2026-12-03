@@ -64,6 +64,8 @@ export interface AuctionRoomListDTO {
 export interface RoomIndexDTO {
   roomId: number;
   groupName: string;
+  hostId?: number;
+  hostUserName?: string;
 }
 export type RoomIndexListDTO = RoomIndexDTO[];
 

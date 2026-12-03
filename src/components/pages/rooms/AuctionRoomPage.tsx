@@ -13,6 +13,9 @@ import {
   InvokeLeaveAuctionRoom,
   StopConnection,
   StartConnection,
+  AcquireConnection,
+  RegisterUpdateAuctionRoomDetails,
+  UnregisterUpdateAuctionRoomDetails,
 } from "../../../hooks/useSignalRServiceRoom";
 import { UserContext } from "../../../context/userContextProvider";
 import RoomHeaderCard from "./RoomHeaderCard";
@@ -22,7 +25,6 @@ import { ProductSelector } from "./ProductSelector";
 import { ActiveProductPanel } from "./ActiveProductPanel";
 import { ParticipantList } from "./ParticipantList";
 import { ChatPanel } from "./ChatPanel";
-import { EnsureConnection } from "../../../hooks/useSignalRServiceRoom";
 
 
 const AuctionRoomPage: React.FC = () => {
@@ -91,7 +93,7 @@ const AuctionRoomPage: React.FC = () => {
             .sort((a, b) => b.timestamp?.localeCompare(a.timestamp))   // newest first
         );
         setActiveProductId(room.roomProducts?.[0]?.productId ?? null);
-        EnsureConnection().catch(console.error);
+        AcquireConnection().catch(console.error);
         // Listeners are registered immediately so nothing is missed while loading
         StartConnection();
         RegisterReceiveAuctionBid((dto: AuctionBidDTO) => {
@@ -136,6 +138,7 @@ const AuctionRoomPage: React.FC = () => {
           await InvokeLeaveAuctionRoom(roomIndex).catch(() => { });
           return;
         }
+        await RegisterUpdateAuctionRoomDetails((updatedRoom: AuctionRoomDTO) => setRoom(updatedRoom));
 
         setIsJoined(true);
       } catch (err) {
@@ -153,6 +156,7 @@ const AuctionRoomPage: React.FC = () => {
 
       cancelled = true;
       if (roomIndex) InvokeLeaveAuctionRoom(roomIndex).catch(() => { });
+      UnregisterUpdateAuctionRoomDetails();
       StopConnection();
     };
   }, [roomId]);

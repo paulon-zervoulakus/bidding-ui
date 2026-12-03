@@ -1,3 +1,4 @@
+import { FlashWrap } from "@/components/wrapper/FlashWrap";
 import { AuctionRoomDTO } from "../../../dto/auctionRoom";
 import { PointType } from "../../../dto/wallet";
 
@@ -59,8 +60,8 @@ function RoomHeaderCard({ room, onlineCount, onLeave, onAddBond }: Props) {
           </dd>
         </div>
         <div className="rounded-lg bg-gray-50 p-3">
-          <dt className="text-xs text-gray-500">Members</dt>
-          <dd className="font-semibold text-gray-900">{room.memberCount ?? 0}</dd>
+          <dt className="text-xs text-gray-500">Subscriber</dt>
+          <dd className="font-semibold text-gray-900"><FlashWrap fontSize="text-sm" value={(room.memberCount ?? 0).toString()} /></dd>
         </div>
         <div className="rounded-lg bg-gray-50 p-3">
           <dt className="text-xs text-gray-500">Online now</dt>
