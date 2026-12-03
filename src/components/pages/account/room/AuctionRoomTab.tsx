@@ -19,7 +19,7 @@ import {
   InvokeUnregisterAccountAuctionRoomList,
   StartConnection
 } from "@/hooks/useSignalRServiceAccount";
-import { Link2, Link2Off, Wifi, WifiOff } from "lucide-react";
+import { Link2, Link2Off } from "lucide-react";
 
 export const AuctionRoomTab: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();

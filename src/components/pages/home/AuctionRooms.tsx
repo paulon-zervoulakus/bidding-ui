@@ -1,6 +1,4 @@
 import React, { useContext, useEffect } from "react";
-import RoomList from "./RoomList";
-// import CreateRoomForm from "./CreateRoomForm";
 import { AuctionRoomDTO, RoomIndexDTO } from "@/dto/auctionRoom";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store/store";
@@ -18,23 +16,11 @@ import { UserContext } from "@/context/userContextProvider";
 import { Link, useNavigate } from "react-router-dom";
 import RoomCard from "./RoomCard";
 
-interface FormPopupProps {
-	isOpen: boolean;
-	isEditting: boolean;
-	room?: AuctionRoomDTO | null;
-}
-// const initFormPopup: FormPopupProps = {
-// 	isOpen: false,
-// 	isEditting: false,
-// 	room: null
-// }
-// Host/upgrade messaging lives in the sidebar (index.tsx); the create button lives in RoomList.
+
 const AuctionRooms: React.FC = () => {
 	const context = useContext(UserContext);
 	const user = context?.user;
 	const currentUserId = user?.id ?? 0;
-	// const [isPopupForm, setIsPopupForm] = useState<FormPopupProps>(initFormPopup);
-	// const [incomingRoomUpdate, setIncomingRoomUpdate] = useState<Record<string, AuctionRoomDTO>>({});
 	const dispatch = useDispatch<AppDispatch>();
 	const navigate = useNavigate();
 
@@ -145,17 +131,6 @@ const AuctionRooms: React.FC = () => {
 					</div>
 				)}
 			</div>
-
-			{/* {isPopupForm.isOpen && (
-				<CreateRoomForm
-					room={isPopupForm?.room}
-					onClose={() => setIsPopupForm(initFormPopup)}
-					onSuccess={(room: AuctionRoomDTO) => {
-						setIsPopupForm({ isOpen: true, isEditting: false, room: room })
-					}}
-				/>
-			)} */}
-
 		</div>
 	);
 };
