@@ -2,16 +2,16 @@ import React, { useContext, useEffect, useState } from "react";
 import ProductList from "./ProductList";
 import Chatbox from "./Chatbox";
 import AuctionRooms from "./AuctionRooms";
-import CreateProductForm from "./CreateProductForm";
-import { UserContext } from "../../../context/userContextProvider";
-import { GetAvailableProducts } from "../../../hooks/useProducts";
-import { ProductDTO } from "../../../dto/product";
+// import CreateProductForm from "./CreateProductForm";
+import { UserContext } from "@/context/userContextProvider";
+import { GetAvailableProducts } from "@/hooks/useProducts";
+import { ProductDTO } from "@/dto/product";
 
 const HomeIndex: React.FC = () => {
 	const [products, setProducts] = useState<ProductDTO[]>();
 	const [fullName, setFullName] = useState("");
 	const context = useContext(UserContext);
-	const canCreate = context?.user?.role === 3 || context?.user?.role === 4;
+	// const canCreate = context?.user?.role === 3 || context?.user?.role === 4;
 	useEffect(() => {
 		if (context) {
 			const { user } = context;
@@ -24,8 +24,8 @@ const HomeIndex: React.FC = () => {
 		}, (e) => console.log(e));
 	}, [])
 
-	const [isProductFormOpen, setIsProductFormOpen] = useState(false);
-	const [productsVersion, setProductsVersion] = useState(0);
+	// const [isProductFormOpen, setIsProductFormOpen] = useState(false);
+	// const [productsVersion, setProductsVersion] = useState(0);
 
 	return (
 		<main className="min-h-screen bg-slate-50 py-4 sm:py-8 lg:py-12">
@@ -43,26 +43,20 @@ const HomeIndex: React.FC = () => {
 				<div className="space-y-8 lg:grid lg:gap-8 lg:space-y-0">
 					{/* min-w-0: grid items default to min-width:auto and overflow their track */}
 					<div className="lg:col-span-2 min-w-0 space-y-8">
-						<section>
-							<div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
-								<h2 className="text-lg sm:text-xl font-semibold text-gray-900">
-									Featured Products
-								</h2>
-								{canCreate && (
-									<button
-										onClick={() => setIsProductFormOpen(true)}
-										className="shrink-0 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm"
-									>
-										+ Create Product
-									</button>
-								)}
-							</div>
-							{/* key change remounts the list, which refetches after a product is created */}
-							<ProductList
-								products={products ?? []}
-								key={productsVersion} />
-						</section>
+						{products != undefined && products?.length > 0 && (
+							<section>
+								<div className="flex items-center justify-between gap-3 mb-3 sm:mb-4">
+									<h2 className="text-lg sm:text-xl font-semibold text-gray-900">
+										Featured Products
+									</h2>
 
+								</div>
+								{/* key change remounts the list, which refetches after a product is created */}
+								<ProductList
+									products={products ?? []}
+								/>
+							</section>
+						)}
 						<section>
 							<AuctionRooms />
 						</section>
@@ -80,12 +74,12 @@ const HomeIndex: React.FC = () => {
 				</section>
 			</div>
 
-			{isProductFormOpen && (
+			{/* {isProductFormOpen && (
 				<CreateProductForm
 					onClose={() => setIsProductFormOpen(false)}
 					onSuccess={() => setProductsVersion((v) => v + 1)}
 				/>
-			)}
+			)} */}
 		</main>
 	);
 };

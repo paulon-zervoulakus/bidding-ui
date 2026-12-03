@@ -1,4 +1,4 @@
-import { ProductListDTO } from "../../../dto/product";
+import { ProductListDTO } from "@/dto/product";
 
 
 const ProductList: React.FC<ProductListDTO> = (ProductProps) => {

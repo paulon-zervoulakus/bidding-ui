@@ -17,7 +17,7 @@ const AccountIndex: React.FC = () => {
 				<div className="mt-5">
 					<div className="flex flex-col sm:flex-row">
 						{/* Left side (Accordion) */}
-						<div className="w-full sm:w-60 sm:max-w-60 sm:min-w-60 bg-gray-100 p-4">
+						<div className="w-full sm:w-60 sm:max-w-60 sm:min-w-60 bg-gray-100 p-0">
 							<div className="space-y-2">
 								{/* Accordion Item 1 */}
 								<div className={`

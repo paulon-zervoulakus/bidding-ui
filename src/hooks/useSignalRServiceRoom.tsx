@@ -1,7 +1,7 @@
 import * as signalR from "@microsoft/signalr";
 import GetCookie from "../helper/account";
 import { SetStateAction } from "react";
-import { RoomIndexDTO, ConnectedUserDTO, RoomMember, OutgoingAuctionBidDTO, AuctionBidDTO } from "../dto/auctionRoom";
+import { RoomIndexDTO, ConnectedUserDTO, RoomMember, OutgoingAuctionBidDTO, AuctionBidDTO, AuctionRoomDTO } from "../dto/auctionRoom";
 import { extractHubExceptionMessage } from "../helper/auctionRoom";
 
 const ClientConnection = new signalR.HubConnectionBuilder()
@@ -17,13 +17,20 @@ const ClientConnection = new signalR.HubConnectionBuilder()
   .configureLogging(signalR.LogLevel.Information)
   .build();
 
-let startPromise: Promise<void> | null = null;
-let consumers = 0;
-let stopTimer: ReturnType<typeof setTimeout> | null = null;
-
+const AcquireConnection = (): Promise<void> => {
+  retain();
+  return EnsureConnection();
+};
+const retain = () => {
+  consumers++;
+  if (stopTimer) {
+    clearTimeout(stopTimer);
+    stopTimer = null;
+  }
+};
 const EnsureConnection = async (): Promise<void> => {
   const S = signalR.HubConnectionState;
-  for (;;) {
+  for (; ;) {
     if (ClientConnection.state === S.Connected) return;
     if (ClientConnection.state === S.Disconnected) {
       startPromise ??= ClientConnection.start().finally(() => {
@@ -36,27 +43,18 @@ const EnsureConnection = async (): Promise<void> => {
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
 };
-
-const retain = () => {
-  consumers++;
-  if (stopTimer) {
-    clearTimeout(stopTimer);
-    stopTimer = null;
+const ReleaseConnection = (): void => {
+  consumers = Math.max(0, consumers - 1);
+  if (consumers === 0 && !stopTimer) {
+    stopTimer = setTimeout(() => {
+      stopTimer = null;
+      if (consumers === 0) StopConnection();
+    }, 1000);
   }
 };
-// const ReleaseConnection = (): void => {
-//   consumers = Math.max(0, consumers - 1);
-//   if (consumers === 0 && !stopTimer) {
-//     stopTimer = setTimeout(() => {
-//       stopTimer = null;
-//       if (consumers === 0) StopConnection();
-//     }, 1000);
-//   }
-// };
-// const AcquireConnection = (): Promise<void> => {
-//   retain();
-//   return EnsureConnection();
-// };
+let startPromise: Promise<void> | null = null;
+let consumers = 0;
+let stopTimer: ReturnType<typeof setTimeout> | null = null;
 
 //=============   Received  ==================
 
@@ -84,7 +82,7 @@ const RegisterUserJoinedRoom = (
   ClientConnection.on(
     "UpdateRoomOnlineUsersList",
     (members: RoomMember[]) => {
-      setMembers( members );
+      setMembers(members);
     }
   );
 };
@@ -98,11 +96,11 @@ const RegisterUserJoinedRoom = (
 //   });
 // };
 const RegisterReceiveRoomMessage = (
-  onMessage: ( user: string, message: string ) => void
+  onMessage: (user: string, message: string) => void
 ) => {
   ClientConnection.off("ReceiveRoomMessage");
   ClientConnection.on("ReceiveRoomMessage", (user: string, message: string) =>
-    onMessage(user, message ));
+    onMessage(user, message));
 };
 const InvokeSendProductBid = (
   dto: OutgoingAuctionBidDTO
@@ -110,7 +108,7 @@ const InvokeSendProductBid = (
   return new Promise((resolve, reject) => {
     if (ClientConnection.state === signalR.HubConnectionState.Connected) {
       ClientConnection
-        .invoke("SendProductBid", dto )
+        .invoke("SendProductBid", dto)
         .then(() => {
           resolve();
         })
@@ -126,8 +124,7 @@ const InvokeSendProductBid = (
     }
   });
 };
-const InvokeSendRoomMessage = (roomId: number, groupName: string, message: string): Promise<void> =>
-{
+const InvokeSendRoomMessage = (roomId: number, groupName: string, message: string): Promise<void> => {
   return new Promise((resolve, reject) => {
     if (ClientConnection.state === signalR.HubConnectionState.Connected) {
       ClientConnection
@@ -137,9 +134,9 @@ const InvokeSendRoomMessage = (roomId: number, groupName: string, message: strin
           console.log("Error sending message: ", err);
           reject(new Error(err));
         });
-      } else {
-        reject( new Error("SignalR connection not available"));
-      }
+    } else {
+      reject(new Error("SignalR connection not available"));
+    }
   });
 }
 
@@ -180,18 +177,17 @@ function StopConnection(): void;
 function StopConnection(
   setUsers: React.Dispatch<React.SetStateAction<ConnectedUserDTO[]>>,
   setInputCtrl: React.Dispatch<React.SetStateAction<boolean>>
-):void;
+): void;
 function StopConnection(
   setUsers?: React.Dispatch<React.SetStateAction<ConnectedUserDTO[]>>,
   setInputCtrl?: React.Dispatch<React.SetStateAction<boolean>>
-):void{
-  if(ClientConnection.state !== signalR.HubConnectionState.Disconnected)
-  {
+): void {
+  if (ClientConnection.state !== signalR.HubConnectionState.Disconnected) {
     ClientConnection.stop().catch((err) =>
       console.error("Stopping the failed, Error: ", err)
     );
-    if(setUsers) setUsers([]);
-    if(setInputCtrl) setInputCtrl(true);
+    if (setUsers) setUsers([]);
+    if (setInputCtrl) setInputCtrl(true);
   }
 }
 
@@ -200,7 +196,7 @@ const StartConnection = () => {
   const connect = () => {
     EnsureConnection()
       .then(() => {
-
+        console.log("SignalR connection started successfully...");
       })
       .catch(() => {
         // stop retrying once nothing needs the connection any more
@@ -209,11 +205,26 @@ const StartConnection = () => {
   };
   connect();
 }
+const RegisterUpdateAuctionRoomDetails = async (
+  onRegisterUpdateAuctionRoom?: (room: AuctionRoomDTO) => void
+) => {
+  ClientConnection.off("UpdateAuctionRoomDetails");
+  ClientConnection.on(
+    "UpdateAuctionRoomDetails",
+    (room: AuctionRoomDTO) => {
+      onRegisterUpdateAuctionRoom?.(room);
+    }
+  );
+}
+const UnregisterUpdateAuctionRoomDetails = async () =>
+  ClientConnection.off("UpdateAuctionRoomDetails");
 
 export {
   StartConnection,
   StopConnection,
-  EnsureConnection,
+  AcquireConnection,
+  ReleaseConnection,
+  // EnsureConnection,
   // Invoke
   InvokeSendProductBid,
   InvokeSendRoomMessage,
@@ -224,4 +235,7 @@ export {
   RegisterUserJoinedRoom,
   // RegisterUserLeftRoom,
   RegisterReceiveRoomMessage,
+  // Update Account Auction Room Details
+  RegisterUpdateAuctionRoomDetails,
+  UnregisterUpdateAuctionRoomDetails
 };
