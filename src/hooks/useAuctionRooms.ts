@@ -101,7 +101,7 @@ export const SubscribeAuctionRoom = async (
 ) => {
 	try {
 		const res = await fetch(`${__API_URL__}/api/AuctionRooms/subscribe`, {
-			method: "POST",
+			method: "PATCH",
 			headers: {
 				"Content-Type": "application/json",
 			},
@@ -121,7 +121,7 @@ export const UnsubscribeAuctionRoom = async (
 ) => {
 	try {
 		const res = await fetch(`${__API_URL__}/api/AuctionRooms/unsubscribe`, {
-			method: "POST",
+			method: "PATCH",
 			headers: {
 				"Content-Type": "application/json",
 			},

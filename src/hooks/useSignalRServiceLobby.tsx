@@ -1,27 +1,34 @@
 import * as signalR from "@microsoft/signalr";
 import GetCookie from "../helper/account";
-import { AuctionRoomDTO, RoomIndexDTO, ConnectedUserDTO, IncomingMessagesDTO  } from "../dto/auctionRoom";
+import { AuctionRoomDTO, RoomIndexDTO, ConnectedUserDTO, IncomingMessagesDTO } from "../dto/auctionRoom";
 
 const ClientConnection = new signalR.HubConnectionBuilder()
-	.withUrl(__API_URL__ + "/subastaHub/lobby", {
-		accessTokenFactory: () => GetCookie("signalr_token") || "",
-		withCredentials: true,
-		// bitwise OR enables both with fallback ("||" always picked WebSockets only)
-		transport:
-			signalR.HttpTransportType.WebSockets |
-			signalR.HttpTransportType.LongPolling,
-	})
-	.withAutomaticReconnect()
-	.configureLogging(signalR.LogLevel.Information)
-	.build();
+  .withUrl(__API_URL__ + "/subastaHub/lobby", {
+    accessTokenFactory: () => GetCookie("signalr_token") || "",
+    withCredentials: true,
+    // bitwise OR enables both with fallback ("||" always picked WebSockets only)
+    transport:
+      signalR.HttpTransportType.WebSockets |
+      signalR.HttpTransportType.LongPolling,
+  })
+  .withAutomaticReconnect()
+  .configureLogging(signalR.LogLevel.Information)
+  .build();
 
-let startPromise: Promise<void> | null = null;
-let consumers = 0;
-let stopTimer: ReturnType<typeof setTimeout> | null = null;
-
+const AcquireConnection = (): Promise<void> => {
+  retain();
+  return EnsureConnection();
+};
+const retain = () => {
+  consumers++;
+  if (stopTimer) {
+    clearTimeout(stopTimer);
+    stopTimer = null;
+  }
+};
 const EnsureConnection = async (): Promise<void> => {
   const S = signalR.HubConnectionState;
-  for (;;) {
+  for (; ;) {
     if (ClientConnection.state === S.Connected) return;
     if (ClientConnection.state === S.Disconnected) {
       startPromise ??= ClientConnection.start().finally(() => {
@@ -34,20 +41,6 @@ const EnsureConnection = async (): Promise<void> => {
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
 };
-
-const retain = () => {
-  consumers++;
-  if (stopTimer) {
-    clearTimeout(stopTimer);
-    stopTimer = null;
-  }
-};
-
-const AcquireConnection = (): Promise<void> => {
-  retain();
-  return EnsureConnection();
-};
-
 const ReleaseConnection = (): void => {
   consumers = Math.max(0, consumers - 1);
   if (consumers === 0 && !stopTimer) {
@@ -57,6 +50,9 @@ const ReleaseConnection = (): void => {
     }, 1000);
   }
 };
+let startPromise: Promise<void> | null = null;
+let consumers = 0;
+let stopTimer: ReturnType<typeof setTimeout> | null = null;
 
 const StartConnection = (
   setInputCtrl: React.Dispatch<React.SetStateAction<boolean>>,
@@ -84,18 +80,17 @@ function StopConnection(): void;
 function StopConnection(
   setUsers: React.Dispatch<React.SetStateAction<ConnectedUserDTO[]>>,
   setInputCtrl: React.Dispatch<React.SetStateAction<boolean>>
-):void;
+): void;
 function StopConnection(
   setUsers?: React.Dispatch<React.SetStateAction<ConnectedUserDTO[]>>,
   setInputCtrl?: React.Dispatch<React.SetStateAction<boolean>>
-):void{
-  if(ClientConnection.state !== signalR.HubConnectionState.Disconnected)
-  {
+): void {
+  if (ClientConnection.state !== signalR.HubConnectionState.Disconnected) {
     ClientConnection.stop().catch((err) =>
       console.error("Stopping the failed, Error: ", err)
     );
-    if(setUsers) setUsers([]);
-    if(setInputCtrl) setInputCtrl(true);
+    if (setUsers) setUsers([]);
+    if (setInputCtrl) setInputCtrl(true);
   }
 }
 //========================  Invoke
@@ -103,25 +98,24 @@ function StopConnection(
 const InvokeSendLobbyMessage = (
   message: string,
   onError?: (errMessage: string) => void
-): Promise<void> =>
-{
-	return new Promise((resolve, reject) => {
-		if (ClientConnection.state === signalR.HubConnectionState.Connected) {
-				ClientConnection
-					.invoke("SendLobbyMessage", message)
-					.then(() => {
-						resolve();
-					})
-					.catch((err) => {
-						console.error("Error sending message: ", err);
-            onError?.(`Error sending message: ${err}`)
-						reject(new Error(err));
-					});
-		} else {
+): Promise<void> => {
+  return new Promise((resolve, reject) => {
+    if (ClientConnection.state === signalR.HubConnectionState.Connected) {
+      ClientConnection
+        .invoke("SendLobbyMessage", message)
+        .then(() => {
+          resolve();
+        })
+        .catch((err) => {
+          console.error("Error sending message: ", err);
+          onError?.(`Error sending message: ${err}`)
+          reject(new Error(err));
+        });
+    } else {
       onError?.("SignalR token expired");
-			reject(new Error("SignalR token not available"));
-		}
-	});
+      reject(new Error("SignalR token not available"));
+    }
+  });
 };
 
 /**
@@ -172,7 +166,7 @@ const RegisterUpdateLobbyMessage = async (
   ClientConnection.on(
     "UpdateLobbyMessage",
     (user: string, message: string) => {
-      onUpdateLobbyMessage?.({user, message});
+      onUpdateLobbyMessage?.({ user, message });
     }
   );
 };
