@@ -1,4 +1,4 @@
-import { PointType, WalletResponseDTO } from "@/dto/wallet";
+import { WalletResponseDTO } from "@/dto/wallet";
 
 interface WalletStatusProps {
   loading: boolean;

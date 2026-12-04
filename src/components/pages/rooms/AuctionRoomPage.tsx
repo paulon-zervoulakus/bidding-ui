@@ -248,7 +248,7 @@ const AuctionRoomPage: React.FC = () => {
 
       <BondDepositPage
         open={isDialogOpen}
-        roomId={Number(roomId) ?? 0}
+        roomId={Number(roomId)}
         onClose={() => {
           setIsDialogOpen(false)
         }} />

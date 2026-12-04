@@ -15,7 +15,6 @@ type Tab = "deposit & wallet" | "history";
 export const BondDepositPage: React.FC<BondDepositPageProps> = ({ open, roomId, onClose }) => {
   const id = Number(roomId);
   const [activeTab, setActiveTab] = useState<Tab>("deposit & wallet");
-  const [isLoading, setIsLoading] = useState(false);
   const {
     loading,
     status,
