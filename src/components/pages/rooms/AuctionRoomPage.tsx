@@ -182,7 +182,7 @@ const AuctionRoomPage: React.FC = () => {
   };
 
   const handleAddBond = () => {
-    navigate(`/rooms/${roomId}/bond`);
+    navigate(`/room/${roomId}/bond`);
   }
 
   if (loading) {

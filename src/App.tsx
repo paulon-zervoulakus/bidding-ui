@@ -29,7 +29,7 @@ export default function App() {
 						<Route element={<PrivateRoute />}>
 							<Route path="/" element={<HomeIndex />} />
 							<Route path="/account" element={<AccountIndex />} />
-							<Route path="/room/:roomId" element={<AuctionRoomPage />} />
+							<Route path="/room/:roomId/*" element={<AuctionRoomPage />} />
 							<Route path="/wallet/topup/return" element={<TopUpReturnPage />} />
 							{/* Add protected routes here */}
 						</Route>
