@@ -1,6 +1,6 @@
 import { RoomStatusEnum, RoomVisibilityEnum } from "./common";
 import { ProductDTO } from "./product";
-import { PointType } from "./wallet";
+import { PointType, WalletResponseDTO } from "./wallet";
 
 export interface AuctionRoomDTO {
   id: number;
@@ -102,4 +102,28 @@ export interface OutgoingAuctionBidDTO {
   auctionRoomId: number;
   roomProductId: number;
   amount: number
+}
+
+export interface DepositBondRequestDTO {
+  amount: number;
+  pointType: PointType;
+}
+
+export interface BidBondResponseDTO {
+  id: string;
+  amount: number;
+  pointType: PointType;
+  status: string;
+  createdAt: string;
+}
+
+export interface BondStatusResponseDTO {
+  hasBond: boolean;
+  bondId?: string;
+  amount?: number;
+  pointType?: PointType;
+  status?: string;
+  requiredAmount: number;
+  requiredType?: PointType;
+  wallet?: WalletResponseDTO; // Include wallet information in the bond status response
 }
