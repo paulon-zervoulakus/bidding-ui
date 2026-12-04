@@ -25,6 +25,7 @@ import { ProductSelector } from "./ProductSelector";
 import { ActiveProductPanel } from "./ActiveProductPanel";
 import { ParticipantList } from "./ParticipantList";
 import { ChatPanel } from "./ChatPanel";
+import BondDepositPage from "./deposit/BondDepositPage";
 
 
 const AuctionRoomPage: React.FC = () => {
@@ -43,6 +44,7 @@ const AuctionRoomPage: React.FC = () => {
   const [activeProductId, setActiveProductId] = useState<number | null>(null);
   const [isJoined, setIsJoined] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   // One shared clock for phase badges and countdowns
   useEffect(() => {
@@ -182,7 +184,8 @@ const AuctionRoomPage: React.FC = () => {
   };
 
   const handleAddBond = () => {
-    navigate(`/room/${roomId}/bond`);
+    // navigate(`/room/${roomId}/bond`);
+    setIsDialogOpen(true);
   }
 
   if (loading) {
@@ -242,6 +245,13 @@ const AuctionRoomPage: React.FC = () => {
           </aside>
         </div>
       </div>
+
+      <BondDepositPage
+        open={isDialogOpen}
+        roomId={Number(roomId)}
+        onClose={() => {
+          setIsDialogOpen(false)
+        }} />
     </main>
   );
 };
