@@ -53,7 +53,7 @@ const RoomList: React.FC<RoomListProps> = (RoomListProps) => {
 
 	return (
 		<div>
-			<div className="space-y-5 sm:space-y-5">
+			<div className="space-y-5 sm:space-y-5 bg-purple-300">
 				<div className="flex items-center justify-between gap-3">
 					<h2 className="text-lg sm:text-xl font-semibold text-gray-900">Auction Rooms</h2>
 
@@ -71,7 +71,7 @@ const RoomList: React.FC<RoomListProps> = (RoomListProps) => {
 						<p className="text-gray-500">No active auction rooms yet.</p>
 					</div>
 				) : (
-					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+					<div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-6">
 						{RoomListProps?.rooms.map((room) => {
 							// TODO: Replace with actual membership check from API
 							const isMember = room.members == null ? false : room.members.some(member => member.userId === currentUserId);
