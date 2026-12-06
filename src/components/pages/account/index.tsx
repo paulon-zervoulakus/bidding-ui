@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import ProfileForm from "./profile";
 import { ProductPage } from "./product/ProductPage";
 import { AuctionRoomTab } from "./room/AuctionRoomTab";
 import WalletPage from "./wallet/WalletPage";
 import { useSearchParams } from "react-router-dom";
+import RoleGuard from "@/components/wrapper/RoleGuard";
+import { RoleEnum } from "@/dto/account";
 
 const AccountIndex: React.FC = () => {
 	const [searchParams] = useSearchParams();
@@ -30,25 +32,29 @@ const AccountIndex: React.FC = () => {
 									<button className="w-full text-left p-4 font-bold ">My Bio</button>
 								</div>
 								{/* Accordion Item 2 */}
-								<div className={`
+								<RoleGuard allowedRoles={[RoleEnum.administrator, RoleEnum.seller]}>
+									<div className={`
 										${activeTab === 'products' ?
-										'border-s-4 border-blue-400 bg-blue-200' :
-										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
-									}
-									`}
-									onClick={() => { setActiveTab('products') }}>
-									<button className="w-full text-left p-4 font-bold ">Products</button>
-								</div>
+											'border-s-4 border-blue-400 bg-blue-200' :
+											'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+										}
+										`}
+										onClick={() => { setActiveTab('products') }}>
+										<button className="w-full text-left p-4 font-bold ">Products</button>
+									</div>
+								</RoleGuard>
 								{/* Accordion Item 3 */}
-								<div className={`
+								<RoleGuard allowedRoles={[RoleEnum.administrator, RoleEnum.seller]}>
+									<div className={`
 										${activeTab === 'auction' ?
-										'border-s-4 border-blue-400 bg-blue-200' :
-										'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
-									}
-									`}
-									onClick={() => { setActiveTab('auction') }}>
-									<button className="w-full text-left p-4 font-bold ">Auction</button>
-								</div>
+											'border-s-4 border-blue-400 bg-blue-200' :
+											'hover:bg-blue-200 hover:border-s-4 hover:border-blue-400'
+										}
+										`}
+										onClick={() => { setActiveTab('auction') }}>
+										<button className="w-full text-left p-4 font-bold ">Auction</button>
+									</div>
+								</RoleGuard>
 								{/* Accordion Item 4 */}
 								<div className={`
 										${activeTab === 'wallet' ?
@@ -67,12 +73,16 @@ const AccountIndex: React.FC = () => {
 							<div id="profile" className={`${activeTab === 'mybio' ? 'active' : 'hidden'}`}>
 								<ProfileForm />
 							</div>
-							<div id="products" className={`${activeTab === 'products' ? 'active' : 'hidden'}`}>
-								<ProductPage />
-							</div>
-							<div id="auction" className={`${activeTab === 'auction' ? 'active' : 'hidden'}`}>
-								<AuctionRoomTab />
-							</div>
+							<RoleGuard allowedRoles={[RoleEnum.administrator, RoleEnum.seller]}>
+								<div id="products" className={`${activeTab === 'products' ? 'active' : 'hidden'}`}>
+									<ProductPage />
+								</div>
+							</RoleGuard>
+							<RoleGuard allowedRoles={[RoleEnum.administrator, RoleEnum.seller]}>
+								<div id="auction" className={`${activeTab === 'auction' ? 'active' : 'hidden'}`}>
+									<AuctionRoomTab />
+								</div>
+							</RoleGuard>
 							<div id="wallet" className={`${activeTab === 'wallet' ? 'active' : 'hidden'}`}>
 								<WalletPage />
 							</div>

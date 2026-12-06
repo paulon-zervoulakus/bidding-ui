@@ -7,11 +7,11 @@ export interface BasicProfileDTO {
   role: RoleEnum,
   gender: GenderEnum,
 }
-enum RoleEnum {
+export enum RoleEnum {
   guest = 1,
   member = 2,
-  administrator = 3,
-  seller = 4
+  administrator = 4,
+  seller = 8
 }
 enum GenderEnum {
   hidden = 1,
