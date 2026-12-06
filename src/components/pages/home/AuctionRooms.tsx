@@ -106,7 +106,7 @@ const AuctionRooms: React.FC = () => {
 						<p className="text-gray-500">No active auction rooms yet.</p>
 					</div>
 				) : (
-					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
 						{rooms.map((room) => {
 							// TODO: Replace with actual membership check from API
 							const isMember = room.members == null ? false : room.members.some(member => member.userId === currentUserId);
@@ -120,8 +120,6 @@ const AuctionRooms: React.FC = () => {
 									onJoin={() => handleJoin(room.id)}
 									onSubscribe={() => handleSubscribe(room.id)}
 									onUnsubscribe={() => handleUnsubscribe(room.id)}
-									// onLeave={() => handleLeave(room.id)}
-									// onClose={() => handleClose(room.id)}
 									onEdit={(room: AuctionRoomDTO) => navigate(`/account?tab=auction&editRoomId=${room.id}`)}
 									isMember={isMember}
 									canManage={managedRoom}
