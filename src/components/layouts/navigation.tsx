@@ -2,19 +2,19 @@ import { useContext, useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { UserContext } from "../../context/userContextProvider";
 import { logout as hookLogout } from "../../hooks/account";
+import { AxeIcon, HomeIcon, InfoIcon } from "lucide-react";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-	`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-		isActive
-			? "bg-gray-800 text-white"
-			: "text-gray-300 hover:bg-gray-800 hover:text-white"
+	`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive
+		? "bg-gray-800 text-white"
+		: "text-gray-300 hover:bg-gray-800 hover:text-white"
 	}`;
 export enum RolesTypes {
-    None = 0,
-    Guest = 1,
-    Member = 2,
-    Administrator = 4,
-    Seller = 8
+	None = 0,
+	Guest = 1,
+	Member = 2,
+	Administrator = 4,
+	Seller = 8
 }
 export default function Navigation() {
 	const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +24,7 @@ export default function Navigation() {
 	const context = useContext(UserContext);
 	const { setUser, user } = context || {};
 	const getRole = (role: number): string => {
-    return RolesTypes[role] ?? "Unknown";
+		return RolesTypes[role] ?? "Unknown";
 	};
 	const logout = () => {
 		if (setUser) {
@@ -92,27 +92,43 @@ export default function Navigation() {
 						id="primary-navigation"
 						className={`${isOpen ? "flex" : "hidden"} w-full flex-col gap-4 pb-4 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:justify-between md:gap-6 md:pb-0`}
 					>
-						<ul className="flex flex-col gap-1 md:flex-row md:items-center">
+						<ul className="flex flex-col md:flex-row md:items-center gap-1">
 							<li>
 								<NavLink to="/" end className={navLinkClass}>
-									Home
+									<span className="md:hidden lg:inline">
+										Home
+									</span>
+									<span className="lg:hidden">
+										<HomeIcon className="inline-block w-6 h-6 mr-1" />
+									</span>
 								</NavLink>
 							</li>
 							<li>
 								<NavLink to="/aboutus" className={navLinkClass}>
-									About Us
+									<span className="md:hidden lg:inline">
+										About Us
+									</span>
+									<span className="lg:hidden">
+										<InfoIcon className="inline-block w-6 h-6 mr-1" />
+									</span>
 								</NavLink>
 							</li>
 							{user?.isLoggedIn && (
 								<li>
 									<NavLink to="/account" className={navLinkClass}>
-										Account
+										<span className="md:hidden lg:inline">
+											Account
+										</span>
+										<span className="lg:hidden">
+											<AxeIcon className="inline-block w-6 h-6 mr-1" />
+										</span>
 									</NavLink>
 								</li>
 							)}
 							{user?.isLoggedIn && (
 								<li>
-									<span className="text-yellow-200 text-sm">{user?.fullName}({getRole(user?.role)})</span>
+									<span className="text-yellow-200 text-sm md:hidden lg:inline">{user?.fullName}({getRole(user?.role)})</span>
+									<span className="text-yellow-200 text-sm lg:hidden">({getRole(user?.role)})</span>
 								</li>
 							)}
 						</ul>
